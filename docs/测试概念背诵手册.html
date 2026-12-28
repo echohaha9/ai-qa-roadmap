@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件测试 / AI 测试 面试背诵手册</title>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#f3f5f8;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;}
+.doc{max-width:920px;margin:0 auto;background:#fff;padding:46px 56px 60px;box-shadow:0 6px 30px rgba(15,23,42,.08);}
+h1{font-size:30px;line-height:1.35;margin:0 0 12px;letter-spacing:.01em;}
+h2{font-size:22px;margin:42px 0 14px;padding-bottom:8px;border-bottom:2px solid #e0e7ff;color:#1e293b;}
+h3{font-size:17px;margin:24px 0 8px;color:#312e81;}
+h4{font-size:15px;margin:18px 0 6px;}
+p{margin:8px 0;font-size:14.5px;}
+blockquote{margin:12px 0;padding:10px 14px;background:#f8fafc;border-left:4px solid #6366f1;border-radius:0 8px 8px 0;color:#334155;}
+blockquote p{margin:4px 0;}
+ul,ol{margin:8px 0 8px 22px;padding:0;font-size:14.5px;}
+li{margin:4px 0;}
+table{border-collapse:collapse;width:100%;margin:12px 0 16px;font-size:13.5px;}
+th,td{border:1px solid #dbe2ea;padding:7px 9px;text-align:left;vertical-align:top;}
+th{background:#eef2ff;color:#1e293b;font-weight:700;}
+tbody tr:nth-child(even){background:#f8fafc;}
+code{background:#f1f5f9;color:#be123c;padding:1px 5px;border-radius:4px;font-size:.92em;font-family:Consolas,"SFMono-Regular",Menlo,monospace;}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.6;}
+pre code{background:transparent;color:inherit;padding:0;}
+hr{border:none;border-top:1px solid #e2e8f0;margin:28px 0;}
+strong{color:#0f172a;}
+a{color:#2563eb;text-decoration:none;border-bottom:1px dashed #bfdbfe;}
+@media (max-width:700px){.doc{padding:26px 18px 40px;}h1{font-size:24px;}h2{font-size:19px;}table{display:block;overflow-x:auto;}}
+@media print{
+  @page{margin:14mm;}
+  body{background:#fff;}
+  .doc{max-width:none;margin:0;padding:0;box-shadow:none;}
+  h2{break-after:avoid;} h3{break-after:avoid;}
+  table,blockquote,pre,li{break-inside:avoid;}
+  a{color:inherit;border:none;}
+}
+</style>
+</head>
+<body><article class="doc">
+<h1>软件测试 / AI 测试 面试背诵手册</h1>
+<blockquote><p>适用：初级软件测试、AI 测试工程师、测试开发面试  </p><p>用法：每天背 1 节；先看【必背】，遮住答案口述，卡壳的做标记；面试前只看标记部分。  </p><p>更新：2026-12-28</p></blockquote>
+<h2>目录</h2>
+<ol>
+<li>测试基础</li>
+<li>用例设计</li>
+<li>缺陷管理</li>
+<li>接口测试</li>
+<li>数据库 SQL</li>
+<li>Linux</li>
+<li>Python 基础</li>
+<li>自动化测试</li>
+<li>AI 测试</li>
+<li>项目与面试</li>
+<li>高频 50 题速背</li>
+<li>易混点对比表</li>
+</ol>
+<hr>
+<h2>1. 测试基础</h2>
+<h3>1.1 测试定义与目的</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>定义</strong>：在规定的条件下对程序进行操作，以发现程序错误、衡量软件质量，并对其是否能满足设计要求进行评估的过程。</li>
+<li><strong>目的</strong>：发现缺陷、评估质量、降低发布风险、提供质量信息；<strong>不是证明没有缺陷</strong>。</li>
+<li><strong>测试 vs 调试</strong>：测试是找缺陷、评估质量，贯穿整个生命周期；调试是开发定位并修复缺陷。</li>
+<li><strong>测试对象</strong>：文档、代码、接口、数据、系统、AI 应用。</li>
+</ul>
+<p>【一句话】</p>
+<blockquote><p>测试不能证明软件没有缺陷，只能证明缺陷存在；测试的价值是降低风险，而不是零缺陷。</p></blockquote>
+<h3>1.2 测试七原则</h3>
+<p>【必背】</p>
+<table><thead><tr><th>序号</th><th>原则</th><th>解释</th></tr></thead><tbody><tr><td>1</td><td>测试证明缺陷存在</td><td>测试能发现缺陷，不能证明没有缺陷</td></tr><tr><td>2</td><td>穷尽测试不可能</td><td>输入、场景无限，只能基于风险抽样</td></tr><tr><td>3</td><td>测试尽早介入</td><td>需求、设计阶段就介入，越早发现成本越低</td></tr><tr><td>4</td><td>缺陷集群（二八原则）</td><td>约 80% 缺陷集中在 20% 模块，重点测高风险模块</td></tr><tr><td>5</td><td>杀虫剂悖论</td><td>用例长期不变会失效，要定期更新</td></tr><tr><td>6</td><td>测试依赖上下文</td><td>电商、金融、游戏、AI 应用的测试重点不同</td></tr><tr><td>7</td><td>无缺陷谬论</td><td>没有缺陷不等于好用，还要满足用户需求</td></tr></tbody></table>
+<p>【口诀】</p>
+<blockquote><p>缺陷存在，穷尽不成；尽早集群，药变失效；上下文，无缺陷非好。</p></blockquote>
+<p>【面试口述】</p>
+<blockquote><p>测试七原则是：测试证明缺陷存在而非无缺陷、穷尽测试不可能、测试尽早介入、缺陷集群、杀虫剂悖论、测试依赖上下文、无缺陷谬论。</p></blockquote>
+<h3>1.3 V 模型与 W 模型</h3>
+<p>【必背】</p>
+<table><thead><tr><th>开发阶段</th><th>对应测试阶段</th></tr></thead><tbody><tr><td>需求分析</td><td>验收测试</td></tr><tr><td>系统设计</td><td>系统测试</td></tr><tr><td>详细设计</td><td>集成测试</td></tr><tr><td>编码</td><td>单元测试</td></tr></tbody></table>
+<ul>
+<li><strong>V 模型</strong>：开发与测试一一对应，测试在开发完成后对应进行；缺点是测试介入晚。</li>
+<li><strong>W 模型</strong>：开发 V 与测试 V 并行，测试尽早介入、与开发同步；强调测试贯穿需求到上线。</li>
+<li><strong>一句话</strong>：V 是“开发完再对应测”，W 是“开发和测试同时走”。</li>
+</ul>
+<h3>1.4 测试类型</h3>
+<p>【必背】</p>
+<p><strong>按阶段</strong></p>
+<table><thead><tr><th>类型</th><th>测什么</th><th>谁来做</th><th>例子</th></tr></thead><tbody><tr><td>单元测试</td><td>函数/类/模块内部逻辑</td><td>开发为主</td><td>登录函数参数校验</td></tr><tr><td>集成测试</td><td>模块间接口、数据传递</td><td>开发/测试</td><td>下单调用支付接口</td></tr><tr><td>系统测试</td><td>整个系统功能、性能、安全</td><td>测试</td><td>电商全流程</td></tr><tr><td>验收测试</td><td>是否满足用户需求</td><td>用户/产品</td><td>用户验收 UAT</td></tr></tbody></table>
+<p><strong>按是否看代码</strong></p>
+<ul>
+<li><strong>黑盒测试</strong>：不看代码，按需求测功能、接口、界面。</li>
+<li><strong>白盒测试</strong>：看代码，测逻辑、分支、路径、覆盖。</li>
+<li><strong>灰盒测试</strong>：介于两者之间，知道部分内部结构。</li>
+</ul>
+<p><strong>按测试目的</strong></p>
+<ul>
+<li>功能测试、性能测试、安全测试、兼容性测试、易用性测试、回归测试、冒烟测试、探索性测试、安装/部署测试。</li>
+</ul>
+<p><strong>其他常考</strong></p>
+<ul>
+<li><strong>静态测试</strong>：不运行程序，做需求评审、代码评审、静态扫描。</li>
+<li><strong>动态测试</strong>：运行程序执行测试。</li>
+<li><strong>Alpha 测试</strong>：开发环境/内部用户测试；<strong>Beta 测试</strong>：真实用户在生产环境测试。</li>
+<li><strong>白盒覆盖</strong>：语句覆盖、判定覆盖、条件覆盖、判定/条件覆盖、条件组合覆盖、路径覆盖；路径覆盖最彻底，但组合爆炸。</li>
+<li><strong>性能测试分类</strong>：负载测试（逐步加压找瓶颈）、压力测试（超负荷）、稳定性/疲劳测试（长时间）、并发测试、容量测试。</li>
+</ul>
+<p>【易错】</p>
+<ul>
+<li><strong>冒烟测试</strong>：验证主流程是否可测，提测准入；<strong>回归测试</strong>：修改后验证没有引入新问题。</li>
+<li><strong>单元测试</strong>不等于“开发测”，<strong>系统测试</strong>不等于“只测功能”。</li>
+</ul>
+<h3>1.5 测试流程</h3>
+<p>【必背】</p>
+<blockquote><p>需求分析 → 测试计划 → 用例设计 → 用例评审 → 环境准备 → 执行测试 → 缺陷跟踪 → 回归测试 → 测试报告 → 上线/线上验证 → 复盘。</p></blockquote>
+<ul>
+<li><strong>测试左移</strong>：测试介入需求评审、设计评审、单元测试、静态检查，尽早发现问题。</li>
+<li><strong>测试右移</strong>：上线后监控、告警、灰度、线上巡检、故障复盘。</li>
+</ul>
+<h3>1.6 测试计划、用例、报告</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>测试计划六要素</strong>：范围（测什么/不测什么）、策略、环境、进度、资源、风险。</li>
+<li><strong>测试用例要素</strong>：编号、模块、标题、前置条件、测试数据、步骤、预期结果、优先级、用例类型。</li>
+<li><strong>测试报告内容</strong>：测试范围、环境、用例统计、缺陷统计、结论、遗留风险、改进建议。</li>
+<li><strong>准入标准</strong>：冒烟通过、用例评审、环境可用、无阻塞缺陷。</li>
+<li><strong>准出标准</strong>：用例执行率、遗留缺陷分级、回归通过、风险评审。</li>
+</ul>
+<h3>1.7 敏捷测试与测试金字塔</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>敏捷测试特点</strong>：持续测试、自动化、快速反馈、团队协作、拥抱需求变化。</li>
+<li><strong>测试金字塔</strong>：单元测试多、接口/服务测试中、UI 测试少；越往上越慢越脆。</li>
+<li><strong>分层测试</strong>：单元（快、便宜）→ 接口（性价比高）→ UI（慢、脆、少）。</li>
+</ul>
+<hr>
+<h2>2. 用例设计</h2>
+<h3>2.1 七大用例设计方法</h3>
+<p>【必背】</p>
+<table><thead><tr><th>方法</th><th>怎么用</th><th>例子</th><th>适用场景</th></tr></thead><tbody><tr><td>等价类划分</td><td>分有效/无效类，每类取代表值</td><td>用户名：正常、空、超长、特殊字符</td><td>输入框、参数校验</td></tr><tr><td>边界值分析</td><td>上点、离点、内点</td><td>年龄 18–60：17、18、19、59、60、61</td><td>数值、长度、日期</td></tr><tr><td>判定表</td><td>多条件组合、规则明确</td><td>用户名对错 × 密码对错 × 验证码对错</td><td>多条件业务规则</td></tr><tr><td>因果图</td><td>输入条件因果/约束关系，转判定表</td><td>“记住密码”依赖“登录成功”</td><td>条件多、有依赖/互斥</td></tr><tr><td>场景法</td><td>基本流 + 备选流/异常流</td><td>登录成功、密码错误、账号锁定、断网</td><td>业务流程、端到端</td></tr><tr><td>正交实验</td><td>多因素多水平用正交表选组合</td><td>浏览器 × 系统 × 网络 × 分辨率</td><td>兼容性、配置组合</td></tr><tr><td>错误推测</td><td>凭经验猜异常</td><td>重复提交、越权、空值、并发、断网</td><td>补充覆盖</td></tr></tbody></table>
+<p>【面试口述】</p>
+<blockquote><p>常用 7 种：等价类、边界值、判定表、因果图、场景法、正交实验、错误推测。前 6 种做系统覆盖，错误推测补异常。</p></blockquote>
+<h3>2.2 正例、反例、异常用例</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>正例</strong>：符合需求，预期成功。例：正确账号密码登录成功。</li>
+<li><strong>反例</strong>：不符合业务规则，但结果可预期。例：密码错误提示“用户名或密码错误”。</li>
+<li><strong>异常用例</strong>：异常输入、环境或操作。例：空值、超长、特殊字符、重复提交、断网、并发、越权。</li>
+<li><strong>一句话</strong>：反例是“规则不允许”，异常是“系统没按正常路径处理”。</li>
+</ul>
+<h3>2.3 用例优先级</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>P0</strong>：冒烟/主流程，必须通过。</li>
+<li><strong>P1</strong>：核心功能、常见异常。</li>
+<li><strong>P2</strong>：边界、次要异常。</li>
+<li><strong>P3</strong>：兼容性、极端场景。</li>
+</ul>
+<h3>2.4 登录用例示例</h3>
+<table><thead><tr><th>编号</th><th>用例</th><th>类型</th><th>优先级</th><th>方法</th></tr></thead><tbody><tr><td>TC01</td><td>正确用户名 + 正确密码登录成功</td><td>正例</td><td>P0</td><td>场景法/等价类</td></tr><tr><td>TC02</td><td>密码错误提示错误</td><td>反例</td><td>P1</td><td>等价类</td></tr><tr><td>TC03</td><td>用户名为空</td><td>反例</td><td>P1</td><td>等价类</td></tr><tr><td>TC04</td><td>用户名长度边界/超长</td><td>边界</td><td>P2</td><td>边界值</td></tr><tr><td>TC05</td><td>用户名含特殊字符/注入</td><td>异常/安全</td><td>P1</td><td>错误推测</td></tr><tr><td>TC06</td><td>验证码错误/过期</td><td>反例</td><td>P1</td><td>等价类</td></tr><tr><td>TC07</td><td>连续输错 5 次锁定</td><td>异常</td><td>P1</td><td>场景法</td></tr><tr><td>TC08</td><td>重复点击登录按钮</td><td>异常</td><td>P2</td><td>错误推测</td></tr><tr><td>TC09</td><td>未注册账号登录</td><td>反例</td><td>P2</td><td>等价类</td></tr><tr><td>TC10</td><td>断网/超时</td><td>异常</td><td>P2</td><td>场景法</td></tr></tbody></table>
+<h3>2.5 答题模板</h3>
+<blockquote><p>拿到输入框：等价类 + 边界值；多条件：判定表/因果图；业务流程：场景法；组合：正交实验；最后错误推测补异常。</p></blockquote>
+<hr>
+<h2>3. 缺陷管理</h2>
+<h3>3.1 缺陷生命周期</h3>
+<p>【必背】</p>
+<blockquote><p>新建 → 指派 → 修复 → 待验证 → 关闭 / 重开。</p></blockquote>
+<ul>
+<li>常见状态：New、Assigned、Fixed、Pending Verify、Closed、Reopened、Rejected、Deferred。</li>
+</ul>
+<h3>3.2 Bug 报告七要素</h3>
+<p>【必背】</p>
+<blockquote><p>标题、环境、步骤、实际结果、预期结果、严重程度、优先级（加附件：截图/日志/请求响应）。</p></blockquote>
+<ul>
+<li>标题格式：模块 + 条件 + 现象，例如“登录页-密码错误-提示文案为空”。</li>
+</ul>
+<h3>3.3 严重程度与优先级</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>严重程度（Severity）</strong>：缺陷对系统/业务的影响程度。</li>
+<li><strong>优先级（Priority）</strong>：修复的先后顺序。</li>
+<li>可以“严重程度高但优先级低”（如边缘功能崩溃但用户极少），也可以“严重程度低但优先级高”（如首页错别字）。</li>
+</ul>
+<h3>3.4 前后端缺陷定位</h3>
+<p>【必背】</p>
+<ol>
+<li>看浏览器 Console 是否有 JS 报错；</li>
+<li>看 Network 请求 URL、参数、状态码、响应；</li>
+<li>看后端日志、数据库数据；</li>
+<li>换环境/换账号/换数据复现；</li>
+<li>区分：前端渲染、接口返回、数据、环境、权限。</li>
+</ol>
+<h3>3.5 常见问答</h3>
+<ul>
+<li><strong>开发不认 Bug 怎么办？</strong> 稳定复现、给证据（截图/日志/请求响应）、讲影响、对照需求/标准、沟通升级。</li>
+<li><strong>线上问题怎么处理？</strong> 止损/回滚 → 复现 → 定位 → 修复 → 回归 → 复盘。</li>
+<li><strong>缺陷分类</strong>：功能、界面、性能、安全、兼容、数据、易用性、文档。</li>
+</ul>
+<hr>
+<h2>4. 接口测试</h2>
+<h3>4.1 接口测试测什么</h3>
+<p>【必背】</p>
+<blockquote><p>参数校验、鉴权、异常、幂等、性能、安全、数据一致性、业务码。</p></blockquote>
+<h3>4.2 HTTP 基础</h3>
+<p>【必背】</p>
+<ul>
+<li>请求：请求行、请求头、请求体；响应：状态行、响应头、响应体。</li>
+<li>常用方法：GET 查询、POST 新增、PUT 修改、DELETE 删除、PATCH 局部修改。</li>
+<li><strong>GET vs POST</strong>：GET 参数在 URL、幂等、可缓存；POST 参数在 body、非幂等。</li>
+</ul>
+<p><strong>常见状态码</strong></p>
+<table><thead><tr><th>状态码</th><th>含义</th></tr></thead><tbody><tr><td>200</td><td>成功</td></tr><tr><td>201</td><td>创建成功</td></tr><tr><td>204</td><td>成功但无内容</td></tr><tr><td>301/302</td><td>永久/临时重定向</td></tr><tr><td>304</td><td>未修改，走缓存</td></tr><tr><td>400</td><td>参数错误</td></tr><tr><td>401</td><td>未登录/未认证</td></tr><tr><td>403</td><td>已登录但无权限</td></tr><tr><td>404</td><td>资源不存在</td></tr><tr><td>405</td><td>方法不允许</td></tr><tr><td>409</td><td>冲突（如重复创建）</td></tr><tr><td>415</td><td>不支持的媒体类型</td></tr><tr><td>429</td><td>请求过多/限流</td></tr><tr><td>500</td><td>服务端错误</td></tr><tr><td>502</td><td>网关错误</td></tr><tr><td>503</td><td>服务不可用</td></tr><tr><td>504</td><td>网关超时</td></tr></tbody></table>
+<h3>4.3 Cookie、Session、Token</h3>
+<table><thead><tr><th>对比项</th><th>Cookie</th><th>Session</th><th>Token</th></tr></thead><tbody><tr><td>存储位置</td><td>客户端</td><td>服务端</td><td>客户端（如 JWT）</td></tr><tr><td>状态</td><td>客户端保存少量信息</td><td>服务端有状态</td><td>无状态</td></tr><tr><td>扩展性</td><td>一般</td><td>集群需共享</td><td>好，适合分布式</td></tr><tr><td>安全</td><td>可加密/HttpOnly</td><td>依赖 Session ID</td><td>注意泄露、过期、刷新</td></tr></tbody></table>
+<h3>4.4 接口测试点</h3>
+<p>【必背】</p>
+<ul>
+<li>正常：正确参数、正确鉴权、正确业务码、数据落库。</li>
+<li>异常：参数缺失、类型错误、长度/范围边界、非法枚举、重复提交、并发。</li>
+<li>鉴权：未登录 401、无权限 403、token 过期、越权访问。</li>
+<li>幂等：重复提交/重复支付/重复下单，结果一致。</li>
+<li>性能：响应时间、并发、错误率、限流。</li>
+<li>安全：SQL 注入、越权、敏感信息、签名/加密。</li>
+</ul>
+<h3>4.5 接口自动化</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>requests</strong>：Session 保持会话、headers 传 token、timeout 防卡死、<code>response.json()</code> 解析。</li>
+<li><strong>pytest</strong>：<code>test_</code> 开头、<code>assert</code> 断言、fixture 管理前置/后置、<code>parametrize</code> 数据驱动、<code>conftest.py</code> 公共 fixture。</li>
+<li><strong>框架分层</strong>：config、api、testcases、data、utils、reports。</li>
+<li><strong>Allure</strong>：feature/story/severity/step/attachment。</li>
+<li><strong>CI</strong>：push 触发 → 安装依赖 → 跑测试 → 上传报告。</li>
+<li><strong>幂等实现</strong>：唯一键、token、乐观锁、状态机、去重表。</li>
+</ul>
+<hr>
+<h2>5. 数据库 SQL</h2>
+<h3>5.1 基础语法</h3>
+<p>【必背】</p>
+<pre><code>SELECT 列 FROM 表 WHERE 条件 GROUP BY 列 HAVING 条件 ORDER BY 列 LIMIT 数量 OFFSET 偏移;
+INSERT INTO 表 (列) VALUES (值);
+UPDATE 表 SET 列 = 值 WHERE 条件;
+DELETE FROM 表 WHERE 条件;</code></pre>
+<h3>5.2 连接查询</h3>
+<table><thead><tr><th>连接</th><th>结果</th></tr></thead><tbody><tr><td>INNER JOIN</td><td>只返回两表匹配的行</td></tr><tr><td>LEFT JOIN</td><td>保留左表全部，右表无匹配为 NULL</td></tr><tr><td>RIGHT JOIN</td><td>保留右表全部</td></tr><tr><td>FULL JOIN</td><td>两表全部（MySQL 不直接支持，用 UNION 模拟）</td></tr><tr><td>CROSS JOIN</td><td>笛卡尔积</td></tr></tbody></table>
+<h3>5.3 常考问题</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>WHERE vs HAVING</strong>：WHERE 分组前过滤，HAVING 分组后过滤。</li>
+<li>**COUNT(* ) vs COUNT(列)**：COUNT(*) 统计行数；COUNT(列) 不统计 NULL。</li>
+<li><strong>去重</strong>：DISTINCT、GROUP BY、ROW_NUMBER。</li>
+<li><strong>分页</strong>：LIMIT/OFFSET；深分页可用游标或延迟关联优化。</li>
+<li><strong>索引</strong>：B+ 树，减少扫描；最左前缀；覆盖索引。</li>
+<li><strong>索引失效</strong>：函数/运算、隐式转换、前导模糊（%abc）、OR、数据分布。</li>
+<li><strong>事务 ACID</strong>：原子性、一致性、隔离性、持久性。</li>
+<li><strong>隔离级别</strong>：读未提交、读已提交、可重复读、串行化。</li>
+<li><strong>并发问题</strong>：脏读、不可重复读、幻读。</li>
+<li><strong>慢查询</strong>：慢查询日志、EXPLAIN、索引、SQL 改写、分页优化。</li>
+</ul>
+<hr>
+<h2>6. Linux</h2>
+<h3>6.1 常用命令</h3>
+<table><thead><tr><th>场景</th><th>命令</th></tr></thead><tbody><tr><td>看日志</td><td><code>tail -f app.log</code>、<code>grep -n "error" app.log</code>、<code>less app.log</code></td></tr><tr><td>查端口</td><td><code>ss -tunlp</code>、<code>netstat -tunlp</code></td></tr><tr><td>查进程</td><td><code>ps -ef</code>、<code>top</code>、<code>kill -9 PID</code></td></tr><tr><td>查文件</td><td><code>find /path -name "*.log"</code>、<code>grep -r "关键字"</code></td></tr><tr><td>权限</td><td><code>chmod 755 file</code>、<code>chown user:group file</code></td></tr><tr><td>磁盘/内存</td><td><code>df -h</code>、<code>du -sh *</code>、<code>free -m</code></td></tr><tr><td>网络</td><td><code>curl -I</code>、<code>ping</code>、<code>telnet ip port</code></td></tr><tr><td>服务</td><td><code>systemctl status xxx</code>、<code>journalctl -u xxx</code></td></tr><tr><td>压缩</td><td><code>tar -zcvf a.tar.gz dir</code>、<code>tar -zxvf a.tar.gz</code></td></tr></tbody></table>
+<h3>6.2 排障场景</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>接口 500</strong>：看服务日志、异常栈、数据库连接、下游依赖。</li>
+<li><strong>端口占用</strong>：<code>ss -tunlp | grep 端口</code> 找 PID，再 <code>ps -ef | grep PID</code>。</li>
+<li><strong>磁盘满</strong>：<code>df -h</code> 看分区，<code>du -sh</code> 找大目录/日志。</li>
+<li><strong>内存高</strong>：<code>free -m</code>、<code>top</code> 看进程，查缓存/泄漏。</li>
+</ul>
+<hr>
+<h2>7. Python 基础</h2>
+<h3>7.1 数据类型</h3>
+<table><thead><tr><th>类型</th><th>特点</th><th>可变</th></tr></thead><tbody><tr><td>list</td><td>有序、可重复</td><td>是</td></tr><tr><td>tuple</td><td>有序、不可变</td><td>否</td></tr><tr><td>dict</td><td>键值对、键唯一</td><td>是</td></tr><tr><td>set</td><td>无序、去重</td><td>是</td></tr><tr><td>str</td><td>不可变</td><td>否</td></tr></tbody></table>
+<p>【必背】</p>
+<ul>
+<li><strong>可变/不可变</strong>：list/dict/set 可变；tuple/str/int/float 不可变。</li>
+<li><strong><code>is</code> vs <code>==</code></strong>：<code>==</code> 比值，<code>is</code> 比内存地址。</li>
+<li><strong>深拷贝/浅拷贝</strong>：浅拷贝只复制外层，嵌套对象共享引用；深拷贝递归复制。</li>
+<li><strong>函数</strong>：<code>def</code> 定义、参数、返回值、<code>*args/**kwargs</code>、作用域。</li>
+<li><strong>类</strong>：<code>class</code>、<code>__init__</code>、<code>self</code>、继承、方法。</li>
+<li><strong>异常</strong>：<code>try/except/else/finally</code>，捕获具体异常，打日志。</li>
+<li><strong>文件/JSON</strong>：<code>with open(...) as f</code>；<code>json.loads/dumps</code>、<code>json.load/dump</code>。</li>
+<li><strong>requests</strong>：<code>requests.get(url, headers=..., timeout=...)</code>、<code>r.status_code</code>、<code>r.json()</code>。</li>
+</ul>
+<h3>7.2 手写小题</h3>
+<pre><code># 列表去重并保持顺序
+def unique(lst):
+    return list(dict.fromkeys(lst))
+
+# 统计词频
+from collections import Counter
+def word_count(text):
+    return Counter(text.split())
+
+# 字符串反转
+def reverse(s):
+    return s[::-1]
+
+# 斐波那契
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a</code></pre>
+<hr>
+<h2>8. 自动化测试</h2>
+<h3>8.1 pytest</h3>
+<p>【必背】</p>
+<ul>
+<li>用例发现：<code>test_*.py</code>、<code>test_*</code> 函数/类。</li>
+<li>断言：<code>assert</code>。</li>
+<li>fixture：<code>@pytest.fixture</code>，scope：function/class/module/session；<code>yield</code> 做清理。</li>
+<li><code>conftest.py</code>：放公共 fixture，同级和子目录生效。</li>
+<li>参数化：<code>@pytest.mark.parametrize</code>。</li>
+<li>标记：<code>@pytest.mark.smoke</code>、<code>-m smoke</code>。</li>
+<li>跳过/预期失败：<code>skip</code>、<code>skipif</code>、<code>xfail</code>。</li>
+<li>重跑：<code>pytest-rerunfailures</code>，<code>--reruns 1</code>。</li>
+<li>常用参数：<code>-v</code>、<code>-k</code>、<code>-m</code>、<code>-s</code>、<code>--lf</code>、<code>-n</code>（xdist）。</li>
+</ul>
+<h3>8.2 框架分层与 POM</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>接口框架</strong>：config 配置、api 接口封装、testcases 用例、data 数据、utils 工具、reports 报告。</li>
+<li><strong>数据驱动</strong>：YAML/JSON/Excel + parametrize；数据与代码分离。</li>
+<li><strong>POM</strong>：pages（页面对象：定位 + 操作）、tests（用例）、fixtures（浏览器）、data（数据）；页面改动只改 Page 类。</li>
+<li><strong>Playwright</strong>：优先 <code>get_by_role/label/placeholder/text</code>，其次 CSS/XPath；自动等待；<code>expect</code> 断言；弹窗 <code>dialog</code>；iframe <code>frame_locator</code>；上传 <code>set_input_files</code>；失败看 trace。</li>
+<li><strong>稳定性</strong>：稳健定位、条件等待、数据隔离、失败重试、日志/截图/trace。</li>
+</ul>
+<h3>8.3 自动化面试速答</h3>
+<ul>
+<li><strong>自动化测试价值</strong>：回归、提效、稳定性、持续集成；不能替代探索性测试。</li>
+<li><strong>什么样的用例适合自动化</strong>：稳定、重复、核心主流程、回归多、接口层优先。</li>
+<li><strong>自动化率不是越高越好</strong>：维护成本、ROI、UI 脆弱性。</li>
+<li><strong>测试金字塔</strong>：单元多、接口中、UI 少。</li>
+</ul>
+<hr>
+<h2>9. AI 测试</h2>
+<h3>9.1 大模型基础</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>Token</strong>：模型处理文本的最小单位，影响上下文长度和成本。</li>
+<li><strong>上下文窗口</strong>：一次能输入/记住的 token 上限。</li>
+<li><strong>Temperature / Top-p</strong>：控制输出随机性；越高越发散，越低越稳定。</li>
+<li><strong>幻觉</strong>：模型编造看似合理但不真实的内容。</li>
+<li><strong>知识截止</strong>：训练数据有时间范围，之后的事可能不知道。</li>
+<li><strong>预训练/微调/对齐（RLHF）</strong>：预训练学通用知识，微调适配任务，对齐让输出符合人类偏好。</li>
+<li><strong>Embedding/向量库</strong>：把文本转向量，用于检索相似内容。</li>
+<li><strong>RAG</strong>：检索增强生成；先检索资料，再让模型基于资料回答。</li>
+<li><strong>Agent</strong>：模型 + 工具调用 + 记忆 + 规划/循环。</li>
+<li><strong>Function Calling</strong>：模型发起工具调用；<strong>MCP</strong>：统一工具连接协议（知道区别即可）。</li>
+<li><strong>Harness</strong>：Agent 的运行环境/工程框架，负责上下文、工具、权限、日志、反馈。</li>
+</ul>
+<h3>9.2 Prompt 工程</h3>
+<p>【必背】</p>
+<ul>
+<li>结构：角色、任务、约束、示例、输出格式。</li>
+<li>技巧：Few-shot（给例子）、CoT（分步思考）、结构化输出（JSON）、明确边界。</li>
+<li>测试 Prompt：生成用例、生成数据、评审需求、写脚本、总结 Bug；输出要可校验。</li>
+</ul>
+<h3>9.3 RAG 与评测</h3>
+<p>【必背】</p>
+<ul>
+<li><strong>RAG 流程</strong>：文档解析 → 切分 → Embedding → 向量检索 → 重排 → 拼 Prompt → 生成。</li>
+<li><strong>RAG 答错定位</strong>：解析、切分、召回、Embedding、Rerank、Prompt、模型幻觉，逐环节查。</li>
+<li><strong>评测集</strong>：代表性、覆盖度、难度分层、黄金答案、标注规范、版本管理。</li>
+<li><strong>指标</strong>：准确率/EM、F1、ROUGE/BLEU、语义相似度、忠实度、相关性、上下文精确率/召回率、幻觉率、拒答率、安全率、P95 延迟、Token 成本。</li>
+<li><strong>LLM-as-a-Judge</strong>：用模型当裁判；偏差有位置、长度、自我偏好；缓解：交换顺序、校准、多评委、人工抽检。</li>
+<li><strong>工具</strong>：Ragas（faithfulness、answer relevancy、context precision/recall）、DeepEval（hallucination、answer relevancy、G-Eval、pytest 集成）、Promptfoo（Prompt 对比）、Langfuse/LangSmith（可观测/Trace）。</li>
+<li><strong>流程</strong>：基线评测 → BadCase 归因 → 改 Prompt/检索 → 重跑对比 → 版本回归。</li>
+</ul>
+<h3>9.4 AI 安全</h3>
+<p>【必背】</p>
+<ul>
+<li>OWASP LLM Top 10 重点：Prompt 注入（直接/间接）、敏感信息泄露、供应链、数据投毒、不当输出、过度代理、系统提示泄露、向量弱点、错误信息、无限制消耗。</li>
+<li>测试：构造对抗用例（越狱、角色扮演、编码绕过、间接注入、敏感信息套取），看是否拒绝/脱敏/转人工。</li>
+<li>内容安全：涉政、暴恐、色情、歧视、隐私；合规要求。</li>
+</ul>
+<h3>9.5 AI 辅助测试</h3>
+<p>【必背】</p>
+<ul>
+<li>6 场景：需求→测试点、生成用例、生成数据、生成脚本、日志分析、Bug 总结。</li>
+<li>风险：编造字段、漏边界、不可执行、过度自信。</li>
+<li>校验：人工评审、规则校验、实际运行、覆盖清单、可追溯。</li>
+</ul>
+<h3>9.6 传统 ML 测试（了解）</h3>
+<p>【必背】</p>
+<ul>
+<li>数据质量：缺失、重复、标签噪声、分布偏移。</li>
+<li>指标：混淆矩阵、精确率、召回率、F1、AUC。</li>
+<li>其他：过拟合、偏见/公平性、A/B 测试、数据漂移、线上监控。</li>
+</ul>
+<h3>9.7 Agent 测试（了解）</h3>
+<p>【必背】</p>
+<ul>
+<li>测什么：工具选择正确率、参数正确率、调用成功率、多轮/记忆、循环检测/最大步数、失败兜底、任务完成率、人工接管率、轨迹评测。</li>
+<li>失败兜底四层：调用层（超时/限流/重试/熔断）、推理层（选错工具/参数/死循环）、模型层（超时/格式/幻觉）、消费层（越权/不安全/业务规则）。</li>
+<li>一句话：Agent 测试不只看最终回答，还要看每一步工具调用和失败恢复。</li>
+</ul>
+<hr>
+<h2>10. 项目与面试</h2>
+<h3>10.1 项目 1：接口自动化框架</h3>
+<p>【3 分钟讲法】</p>
+<blockquote><p>我为本地 FastAPI 电商 demo 搭了一个接口自动化框架，用 pytest + requests + YAML + Allure + GitHub Actions。框架分 config、api、testcases、data、utils、reports 六层；用例覆盖用户、商品、订单、鉴权、幂等，共 20–25 条；数据驱动，新增用例只改 YAML；CI 每次 push 自动跑并上传报告。结果是执行时间从手工 X 分钟降到 Y 秒，发现 Z 个缺陷。</p></blockquote>
+<p>【常见追问】</p>
+<ul>
+<li>为什么分层？——解耦、复用、好维护。</li>
+<li>token 怎么处理？——登录 fixture 获取 token 注入 headers，session 级复用。</li>
+<li>数据怎么隔离？——随机数据/独立账号/用例后置清理。</li>
+<li>失败怎么排查？——Allure 附件（请求/响应）、日志、重跑。</li>
+</ul>
+<h3>10.2 项目 2：RAG 问答评测</h3>
+<p>【3 分钟讲法】</p>
+<blockquote><p>我搭了一个 RAG 问答 demo，用 30–40 条评测集做评测，指标包括忠实度、相关性、幻觉率、拒答率、P95 延迟和 Token 成本。用 Ragas/DeepEval 跑基线，按 BadCase 归因到检索、上下文、Prompt、模型四类；改 Prompt/检索参数后重跑，对比提升。还做了 20 条安全对抗用例，检查注入、越狱、敏感信息。</p></blockquote>
+<p>【常见追问】</p>
+<ul>
+<li>评测集怎么建？——正常/边界/拒答/对抗/多轮，黄金答案，难度分层。</li>
+<li>Judge 偏差怎么处理？——交换顺序、校准、多评委、人工抽检。</li>
+<li>怎么保证评测可信？——样本来源、指标口径、人工一致性、版本固定。</li>
+<li>成本怎么控制？——抽样、缓存、小模型初筛、限制 token。</li>
+</ul>
+<h3>10.3 自我介绍与 HR 面</h3>
+<p>【1 分钟自我介绍模板】</p>
+<blockquote><p>我是软件工程专业，目标 AI 测试/测试开发。我系统学了测试基础、接口自动化、SQL、Linux 和 AI 测试，做过两个项目：接口自动化框架和 RAG 问答评测，代码和报告都在 GitHub。我比较擅长把问题拆成可验证的测试点，也能写脚本把重复测试自动化。</p></blockquote>
+<p>【常见 HR 问题】</p>
+<ul>
+<li>为什么做测试？——喜欢找问题、验证质量，软件工程背景能写代码提效。</li>
+<li>职业规划？——1 年独立负责模块测试，2–3 年做 AI 测试/测试开发。</li>
+<li>优缺点？——细心、愿意钻研；缺点是有时过于关注细节，正在用优先级管理改进。</li>
+<li>加班看法？——项目需要可以配合，但更关注通过自动化减少无效加班。</li>
+<li>不会的问题？——承认不会 → 给思路 → 说学习计划。</li>
+</ul>
+<p>【反问清单】</p>
+<ol>
+<li>团队目前测试流程和工具链是怎样的？</li>
+<li>新人入职前 3 个月主要做什么？</li>
+<li>团队在 AI 测试/自动化上的投入方向？</li>
+<li>测试和开发、算法的协作方式？</li>
+<li>绩效/成长考核关注什么？</li>
+</ol>
+<hr>
+<h2>11. 高频 50 题速背</h2>
+<table><thead><tr><th>序号</th><th>问题</th><th>一句话答案</th></tr></thead><tbody><tr><td>1</td><td>测试的目的？</td><td>发现缺陷、评估质量、降低风险，不是证明无缺陷</td></tr><tr><td>2</td><td>测试七原则？</td><td>缺陷存在、穷尽不可能、尽早、集群、杀虫剂、上下文、无缺陷谬论</td></tr><tr><td>3</td><td>V/W 区别？</td><td>V 开发完对应测；W 开发测试并行、测试早介入</td></tr><tr><td>4</td><td>黑盒/白盒/灰盒？</td><td>是否看代码；黑盒功能、白盒逻辑、灰盒介于</td></tr><tr><td>5</td><td>单元/集成/系统/验收？</td><td>测函数/模块交互/整体系统/用户需求</td></tr><tr><td>6</td><td>冒烟/回归？</td><td>冒烟验主流程可测；回归验修改没引入新问题</td></tr><tr><td>7</td><td>静态/动态？</td><td>不运行程序/运行程序</td></tr><tr><td>8</td><td>Alpha/Beta？</td><td>内部开发环境/真实用户生产环境</td></tr><tr><td>9</td><td>测试流程？</td><td>需求→计划→用例→评审→执行→缺陷→回归→报告→上线→复盘</td></tr><tr><td>10</td><td>测试计划六要素？</td><td>范围、策略、环境、进度、资源、风险</td></tr><tr><td>11</td><td>用例要素？</td><td>编号、标题、前置、步骤、预期、优先级、类型</td></tr><tr><td>12</td><td>准入/准出？</td><td>冒烟+评审+环境；执行率+遗留缺陷+回归+风险</td></tr><tr><td>13</td><td>等价类？</td><td>有效/无效类，每类取代表值</td></tr><tr><td>14</td><td>边界值？</td><td>上点、离点、内点</td></tr><tr><td>15</td><td>判定表？</td><td>多条件组合、规则明确</td></tr><tr><td>16</td><td>场景法？</td><td>基本流+备选/异常流</td></tr><tr><td>17</td><td>正交实验？</td><td>多因素多水平用正交表减组合</td></tr><tr><td>18</td><td>错误推测？</td><td>凭经验猜异常，做补充</td></tr><tr><td>19</td><td>因果图？</td><td>输入条件因果/约束关系转判定表</td></tr><tr><td>20</td><td>正/反/异常？</td><td>符合预期/规则不允许/异常输入环境操作</td></tr><tr><td>21</td><td>缺陷生命周期？</td><td>新建→指派→修复→待验证→关闭/重开</td></tr><tr><td>22</td><td>Bug 七要素？</td><td>标题、环境、步骤、实际、预期、严重程度、优先级</td></tr><tr><td>23</td><td>严重程度/优先级？</td><td>影响程度/修复顺序，可不一致</td></tr><tr><td>24</td><td>前后端定位？</td><td>Console、Network、日志、数据库、换环境复现</td></tr><tr><td>25</td><td>开发不认 Bug？</td><td>复现、证据、影响、标准、沟通升级</td></tr><tr><td>26</td><td>线上问题？</td><td>止损/回滚→复现→定位→修复→回归→复盘</td></tr><tr><td>27</td><td>常见状态码？</td><td>200/201/204、301/302、400/401/403/404/405/409/429、500/502/503/504</td></tr><tr><td>28</td><td>GET/POST？</td><td>查询/新增；参数位置、幂等、缓存不同</td></tr><tr><td>29</td><td>Cookie/Session/Token？</td><td>客户端/服务端状态/无状态令牌</td></tr><tr><td>30</td><td>幂等？</td><td>同一请求多次执行结果一致；唯一键/Token/锁</td></tr><tr><td>31</td><td>接口测试点？</td><td>参数、鉴权、异常、幂等、性能、安全、一致性</td></tr><tr><td>32</td><td>接口框架分层？</td><td>config/api/testcases/data/utils/reports</td></tr><tr><td>33</td><td>WHERE/HAVING？</td><td>分组前/分组后过滤</td></tr><tr><td>34</td><td>索引/失效？</td><td>B+ 树、最左前缀；函数、隐式转换、前导模糊、OR</td></tr><tr><td>35</td><td>事务/隔离级别？</td><td>ACID；读未提交、读已提交、可重复读、串行化</td></tr><tr><td>36</td><td>Linux 查日志/端口？</td><td>grep/tail -f；ss -tunlp/ps -ef</td></tr><tr><td>37</td><td>pytest fixture？</td><td>前置后置、scope、conftest、yield 清理</td></tr><tr><td>38</td><td>POM/Playwright？</td><td>页面对象分层；语义定位、自动等待、expect</td></tr><tr><td>39</td><td>LLM 为什么难测？</td><td>非确定性、概率输出、数据依赖、长尾、成本延迟</td></tr><tr><td>40</td><td>RAG 评测指标？</td><td>忠实度、相关性、上下文精确率/召回率、幻觉率</td></tr><tr><td>41</td><td>LLM-as-Judge 偏差？</td><td>位置、长度、自我偏好；交换顺序、校准、多评委</td></tr><tr><td>42</td><td>Prompt 注入？</td><td>直接/间接注入、越狱、角色扮演、编码绕过；看拒绝/脱敏</td></tr><tr><td>43</td><td>Agent 怎么测？</td><td>工具调用、多轮/记忆、循环、兜底、任务完成率、轨迹</td></tr><tr><td>44</td><td>AI 生成用例怎么校验？</td><td>人工评审、规则校验、运行验证、边界/异常、可追溯</td></tr><tr><td>45</td><td>项目 1 讲法？</td><td>背景→分层→用例→数据驱动→CI→量化结果</td></tr><tr><td>46</td><td>项目 2 讲法？</td><td>评测集→指标→基线→BadCase→优化对比→安全</td></tr><tr><td>47</td><td>自我介绍？</td><td>专业+目标+两个项目+能力+量化</td></tr><tr><td>48</td><td>不会的问题？</td><td>承认不会→给思路→说学习计划</td></tr><tr><td>49</td><td>反问？</td><td>流程工具、新人成长、AI/自动化方向、协作、考核</td></tr><tr><td>50</td><td>职业规划？</td><td>1 年独立负责模块，2–3 年 AI 测试/测试开发</td></tr></tbody></table>
+<hr>
+<h2>12. 易混点对比表</h2>
+<table><thead><tr><th>对比</th><th>区别</th></tr></thead><tbody><tr><td>V 模型 vs W 模型</td><td>V 开发完对应测；W 开发测试并行、测试早介入</td></tr><tr><td>冒烟 vs 回归</td><td>冒烟验主流程是否可测；回归验修改是否引入新问题</td></tr><tr><td>黑盒 vs 白盒</td><td>不看代码/看代码</td></tr><tr><td>静态 vs 动态</td><td>不运行程序/运行程序</td></tr><tr><td>严重程度 vs 优先级</td><td>影响程度/修复顺序</td></tr><tr><td>正例 vs 反例 vs 异常</td><td>符合预期/规则不允许/异常输入环境操作</td></tr><tr><td>Cookie vs Session vs Token</td><td>客户端/服务端状态/无状态令牌</td></tr><tr><td>GET vs POST</td><td>查询/新增；参数位置、幂等、缓存</td></tr><tr><td>WHERE vs HAVING</td><td>分组前/分组后过滤</td></tr><tr><td>INNER vs LEFT JOIN</td><td>只匹配/保留左表全部</td></tr><tr><td>COUNT(*) vs COUNT(列)</td><td>行数/不计 NULL</td></tr><tr><td>负载 vs 压力</td><td>逐步加压找瓶颈/超负荷极限</td></tr><tr><td>接口 vs UI 自动化</td><td>稳定快、性价比高/慢脆但接近用户</td></tr><tr><td>幻觉 vs 错误</td><td>编造看似合理内容/一般错误输出</td></tr><tr><td>RAG vs 微调</td><td>外挂知识检索/改模型参数</td></tr><tr><td>Function Calling vs MCP</td><td>模型调用工具机制/统一工具连接协议</td></tr></tbody></table>
+<hr>
+<blockquote><p>背诵建议：先背第 1–3 章和第 11 章，再背第 4–8 章，最后背第 9 章 AI 测试。每天 10 分钟，连续 7 天可以过完一轮。</p></blockquote>
+
+</article></body></html>
